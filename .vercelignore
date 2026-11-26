@@ -1,0 +1,6 @@
+tmp/
+output/
+tests/
+dist/
+.agents/
+.codex/

@@ -1,0 +1,1053 @@
+{
+  "snapshot": "2027-02-18T11:00:00-03:00",
+  "incidents": [
+    {
+      "id": "INC-001",
+      "title": "Erro visual no painel de creators",
+      "short": "Painel de creators",
+      "category": "Interface",
+      "icon": "layout",
+      "color": "medium",
+      "users": 35,
+      "facts": [
+        "35 chamados descrevem divergências na apresentação do painel.",
+        "Não há transações afetadas nem exposição financeira direta identificadas.",
+        "Logs de renderização registram falha na formatação de valores; os registros sintéticos de venda permanecem íntegros."
+      ],
+      "hypothesis": "Possível inconsistência na formatação e renderização dos indicadores do painel de creators.",
+      "recommendation": "Reproduzir a divergência em diferentes resoluções e comparar a apresentação com os dados de origem.",
+      "logs": [
+        "09:12:04 · dashboard-ui · WARN · metric_format_mismatch",
+        "09:18:31 · dashboard-ui · WARN · chart_render_failed"
+      ],
+      "dimension": "Sem exposição direta identificada",
+      "signals": {
+        "technicalState": "presentation",
+        "operationalState": "informational",
+        "essentialFlow": false,
+        "activeUsers": 100,
+        "financialDataComplete": true,
+        "startedAt": "2027-02-18T08:00:00-03:00",
+        "technicalObservedAt": "2027-02-18T10:58:00-03:00",
+        "financialObservedAt": "2027-02-18T11:00:00-03:00"
+      }
+    },
+    {
+      "id": "INC-002",
+      "title": "Falha no checkout",
+      "short": "Checkout e pagamentos",
+      "category": "Pagamentos",
+      "icon": "cart",
+      "color": "critical",
+      "users": 50,
+      "facts": [
+        "5 chamados associados a interrupções no checkout.",
+        "50 transações únicas interrompidas; valor médio de R$ 250.",
+        "Aumento de erros HTTP 504 e timeouts no processamento de pagamentos."
+      ],
+      "hypothesis": "Possível indisponibilidade ou lentidão no serviço de processamento de pagamentos.",
+      "recommendation": "Investigar a latência do serviço de pagamentos e correlacionar os erros HTTP 504 com as tentativas interrompidas de checkout.",
+      "logs": [
+        "10:03:12 · payment-gateway · ERROR · HTTP 504 gateway_timeout",
+        "10:04:28 · payment-worker · ERROR · processing_timeout 30000ms",
+        "10:05:09 · checkout · WARN · checkout_attempt_interrupted"
+      ],
+      "dimension": "Volume bruto de vendas em risco",
+      "signals": {
+        "technicalState": "unavailable",
+        "operationalState": "stopped",
+        "essentialFlow": true,
+        "activeUsers": 100,
+        "financialDataComplete": true,
+        "startedAt": "2027-02-18T10:00:00-03:00",
+        "technicalObservedAt": "2027-02-18T10:58:00-03:00",
+        "financialObservedAt": "2027-02-18T11:00:00-03:00"
+      }
+    },
+    {
+      "id": "INC-003",
+      "title": "Atraso no processamento de comissões",
+      "short": "Processamento de comissões",
+      "category": "Comissões",
+      "icon": "wallet",
+      "color": "high",
+      "users": 12,
+      "facts": [
+        "12 chamados relacionados ao atraso de comissões.",
+        "30 registros de comissão pendentes; valor médio de R$ 60.",
+        "Acúmulo de eventos na fila e aumento do tempo de processamento."
+      ],
+      "hypothesis": "Possível gargalo no processamento assíncrono dos eventos de venda.",
+      "recommendation": "Inspecionar a fila de eventos, o ritmo de consumo e a latência dos workers de comissões.",
+      "logs": [
+        "09:42:16 · commission-queue · WARN · pending_events=30",
+        "10:07:02 · commission-worker · WARN · processing_delay=1800s"
+      ],
+      "dimension": "Comissões pendentes",
+      "signals": {
+        "technicalState": "degraded",
+        "operationalState": "delayed",
+        "essentialFlow": false,
+        "activeUsers": 100,
+        "financialDataComplete": true,
+        "startedAt": "2027-02-18T09:35:00-03:00",
+        "technicalObservedAt": "2027-02-18T10:58:00-03:00",
+        "financialObservedAt": "2027-02-18T11:00:00-03:00"
+      }
+    }
+  ],
+  "tickets": [
+    {
+      "id": "CH-1001",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "Meu gráfico de vendas sumiu do painel.",
+      "openedAt": "2027-02-18T08:00:00-03:00",
+      "category": "Interface",
+      "status": "Em triagem"
+    },
+    {
+      "id": "CH-1002",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "O total aparece cortado no celular.",
+      "openedAt": "2027-02-18T08:11:00-03:00",
+      "category": "Interface",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1003",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "Os números do dashboard estão sobrepostos.",
+      "openedAt": "2027-02-18T08:22:00-03:00",
+      "category": "Interface",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1004",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "O painel mostra um valor com a formatação estranha.",
+      "openedAt": "2027-02-18T08:33:00-03:00",
+      "category": "Interface",
+      "status": "Em triagem"
+    },
+    {
+      "id": "CH-1005",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "Não consigo ler as métricas no gráfico.",
+      "openedAt": "2027-02-18T08:44:00-03:00",
+      "category": "Interface",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1006",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "A legenda fica em cima do valor das vendas.",
+      "openedAt": "2027-02-18T08:55:00-03:00",
+      "category": "Interface",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1007",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "Os cards do meu painel estão desalinhados.",
+      "openedAt": "2027-02-18T09:06:00-03:00",
+      "category": "Interface",
+      "status": "Em triagem"
+    },
+    {
+      "id": "CH-1008",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "Meu gráfico de vendas sumiu do painel.",
+      "openedAt": "2027-02-18T09:17:00-03:00",
+      "category": "Interface",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1009",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "O total aparece cortado no celular.",
+      "openedAt": "2027-02-18T09:28:00-03:00",
+      "category": "Interface",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1010",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "Os números do dashboard estão sobrepostos.",
+      "openedAt": "2027-02-18T09:39:00-03:00",
+      "category": "Interface",
+      "status": "Em triagem"
+    },
+    {
+      "id": "CH-1011",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "O painel mostra um valor com a formatação estranha.",
+      "openedAt": "2027-02-18T09:50:00-03:00",
+      "category": "Interface",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1012",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "Não consigo ler as métricas no gráfico.",
+      "openedAt": "2027-02-18T10:01:00-03:00",
+      "category": "Interface",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1013",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "A legenda fica em cima do valor das vendas.",
+      "openedAt": "2027-02-18T10:12:00-03:00",
+      "category": "Interface",
+      "status": "Em triagem"
+    },
+    {
+      "id": "CH-1014",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "Os cards do meu painel estão desalinhados.",
+      "openedAt": "2027-02-18T10:23:00-03:00",
+      "category": "Interface",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1015",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "Meu gráfico de vendas sumiu do painel.",
+      "openedAt": "2027-02-18T10:34:00-03:00",
+      "category": "Interface",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1016",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "O total aparece cortado no celular.",
+      "openedAt": "2027-02-18T10:45:00-03:00",
+      "category": "Interface",
+      "status": "Em triagem"
+    },
+    {
+      "id": "CH-1017",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "Os números do dashboard estão sobrepostos.",
+      "openedAt": "2027-02-18T08:01:00-03:00",
+      "category": "Interface",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1018",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "O painel mostra um valor com a formatação estranha.",
+      "openedAt": "2027-02-18T08:12:00-03:00",
+      "category": "Interface",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1019",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "Não consigo ler as métricas no gráfico.",
+      "openedAt": "2027-02-18T08:23:00-03:00",
+      "category": "Interface",
+      "status": "Em triagem"
+    },
+    {
+      "id": "CH-1020",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "A legenda fica em cima do valor das vendas.",
+      "openedAt": "2027-02-18T08:34:00-03:00",
+      "category": "Interface",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1021",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "Os cards do meu painel estão desalinhados.",
+      "openedAt": "2027-02-18T08:45:00-03:00",
+      "category": "Interface",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1022",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "Meu gráfico de vendas sumiu do painel.",
+      "openedAt": "2027-02-18T08:56:00-03:00",
+      "category": "Interface",
+      "status": "Em triagem"
+    },
+    {
+      "id": "CH-1023",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "O total aparece cortado no celular.",
+      "openedAt": "2027-02-18T09:07:00-03:00",
+      "category": "Interface",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1024",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "Os números do dashboard estão sobrepostos.",
+      "openedAt": "2027-02-18T09:18:00-03:00",
+      "category": "Interface",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1025",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "O painel mostra um valor com a formatação estranha.",
+      "openedAt": "2027-02-18T09:29:00-03:00",
+      "category": "Interface",
+      "status": "Em triagem"
+    },
+    {
+      "id": "CH-1026",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "Não consigo ler as métricas no gráfico.",
+      "openedAt": "2027-02-18T09:40:00-03:00",
+      "category": "Interface",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1027",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "A legenda fica em cima do valor das vendas.",
+      "openedAt": "2027-02-18T09:51:00-03:00",
+      "category": "Interface",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1028",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "Os cards do meu painel estão desalinhados.",
+      "openedAt": "2027-02-18T10:02:00-03:00",
+      "category": "Interface",
+      "status": "Em triagem"
+    },
+    {
+      "id": "CH-1029",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "Meu gráfico de vendas sumiu do painel.",
+      "openedAt": "2027-02-18T10:13:00-03:00",
+      "category": "Interface",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1030",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "O total aparece cortado no celular.",
+      "openedAt": "2027-02-18T10:24:00-03:00",
+      "category": "Interface",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1031",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "Os números do dashboard estão sobrepostos.",
+      "openedAt": "2027-02-18T10:35:00-03:00",
+      "category": "Interface",
+      "status": "Em triagem"
+    },
+    {
+      "id": "CH-1032",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "O painel mostra um valor com a formatação estranha.",
+      "openedAt": "2027-02-18T10:46:00-03:00",
+      "category": "Interface",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1033",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "Não consigo ler as métricas no gráfico.",
+      "openedAt": "2027-02-18T08:02:00-03:00",
+      "category": "Interface",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1034",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "A legenda fica em cima do valor das vendas.",
+      "openedAt": "2027-02-18T08:13:00-03:00",
+      "category": "Interface",
+      "status": "Em triagem"
+    },
+    {
+      "id": "CH-1035",
+      "incidentId": "INC-001",
+      "userType": "Creator",
+      "description": "Os cards do meu painel estão desalinhados.",
+      "openedAt": "2027-02-18T08:24:00-03:00",
+      "category": "Interface",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1036",
+      "incidentId": "INC-002",
+      "userType": "Comprador",
+      "description": "Finalizo a compra e a página fica carregando.",
+      "openedAt": "2027-02-18T10:04:00-03:00",
+      "category": "Pagamentos",
+      "status": "Em triagem"
+    },
+    {
+      "id": "CH-1037",
+      "incidentId": "INC-002",
+      "userType": "Comprador",
+      "description": "O checkout deu erro ao tentar pagar.",
+      "openedAt": "2027-02-18T10:12:00-03:00",
+      "category": "Pagamentos",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1038",
+      "incidentId": "INC-002",
+      "userType": "Comprador",
+      "description": "Minha compra não conclui, aparece tempo esgotado.",
+      "openedAt": "2027-02-18T10:24:00-03:00",
+      "category": "Pagamentos",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1039",
+      "incidentId": "INC-002",
+      "userType": "Comprador",
+      "description": "O pagamento fica processando e depois falha.",
+      "openedAt": "2027-02-18T10:35:00-03:00",
+      "category": "Pagamentos",
+      "status": "Em triagem"
+    },
+    {
+      "id": "CH-1040",
+      "incidentId": "INC-002",
+      "userType": "Comprador",
+      "description": "Não consigo terminar meu pedido.",
+      "openedAt": "2027-02-18T10:48:00-03:00",
+      "category": "Pagamentos",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1041",
+      "incidentId": "INC-003",
+      "userType": "Creator",
+      "description": "Vendi hoje e a comissão ainda não apareceu.",
+      "openedAt": "2027-02-18T09:45:00-03:00",
+      "category": "Comissões",
+      "status": "Em triagem"
+    },
+    {
+      "id": "CH-1042",
+      "incidentId": "INC-003",
+      "userType": "Produtor",
+      "description": "As comissões estão demorando para atualizar.",
+      "openedAt": "2027-02-18T09:51:00-03:00",
+      "category": "Comissões",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1043",
+      "incidentId": "INC-003",
+      "userType": "Creator",
+      "description": "Tenho vendas aprovadas mas comissão pendente.",
+      "openedAt": "2027-02-18T09:57:00-03:00",
+      "category": "Comissões",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1044",
+      "incidentId": "INC-003",
+      "userType": "Produtor",
+      "description": "O repasse da comissão ainda está em processamento.",
+      "openedAt": "2027-02-18T10:03:00-03:00",
+      "category": "Comissões",
+      "status": "Em triagem"
+    },
+    {
+      "id": "CH-1045",
+      "incidentId": "INC-003",
+      "userType": "Creator",
+      "description": "Vendi hoje e a comissão ainda não apareceu.",
+      "openedAt": "2027-02-18T10:09:00-03:00",
+      "category": "Comissões",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1046",
+      "incidentId": "INC-003",
+      "userType": "Produtor",
+      "description": "As comissões estão demorando para atualizar.",
+      "openedAt": "2027-02-18T10:15:00-03:00",
+      "category": "Comissões",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1047",
+      "incidentId": "INC-003",
+      "userType": "Creator",
+      "description": "Tenho vendas aprovadas mas comissão pendente.",
+      "openedAt": "2027-02-18T10:21:00-03:00",
+      "category": "Comissões",
+      "status": "Em triagem"
+    },
+    {
+      "id": "CH-1048",
+      "incidentId": "INC-003",
+      "userType": "Produtor",
+      "description": "O repasse da comissão ainda está em processamento.",
+      "openedAt": "2027-02-18T10:27:00-03:00",
+      "category": "Comissões",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1049",
+      "incidentId": "INC-003",
+      "userType": "Creator",
+      "description": "Vendi hoje e a comissão ainda não apareceu.",
+      "openedAt": "2027-02-18T10:33:00-03:00",
+      "category": "Comissões",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1050",
+      "incidentId": "INC-003",
+      "userType": "Produtor",
+      "description": "As comissões estão demorando para atualizar.",
+      "openedAt": "2027-02-18T10:39:00-03:00",
+      "category": "Comissões",
+      "status": "Em triagem"
+    },
+    {
+      "id": "CH-1051",
+      "incidentId": "INC-003",
+      "userType": "Creator",
+      "description": "Tenho vendas aprovadas mas comissão pendente.",
+      "openedAt": "2027-02-18T10:45:00-03:00",
+      "category": "Comissões",
+      "status": "Aberto"
+    },
+    {
+      "id": "CH-1052",
+      "incidentId": "INC-003",
+      "userType": "Produtor",
+      "description": "O repasse da comissão ainda está em processamento.",
+      "openedAt": "2027-02-18T10:51:00-03:00",
+      "category": "Comissões",
+      "status": "Aberto"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "TX-0001",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0002",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0003",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0004",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0005",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0006",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0007",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0008",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0009",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0010",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0011",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0012",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0013",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0014",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0015",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0016",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0017",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0018",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0019",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0020",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0021",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0022",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0023",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0024",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0025",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0026",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0027",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0028",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0029",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0030",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0031",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0032",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0033",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0034",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0035",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0036",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0037",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0038",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0039",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0040",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0041",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0042",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0043",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0044",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0045",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0046",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0047",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0048",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0049",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    },
+    {
+      "id": "TX-0050",
+      "incidentId": "INC-002",
+      "amount": 250,
+      "status": "interrompida"
+    }
+  ],
+  "commissions": [
+    {
+      "id": "COM-0001",
+      "incidentId": "INC-003",
+      "amount": 60,
+      "status": "pendente"
+    },
+    {
+      "id": "COM-0002",
+      "incidentId": "INC-003",
+      "amount": 60,
+      "status": "pendente"
+    },
+    {
+      "id": "COM-0003",
+      "incidentId": "INC-003",
+      "amount": 60,
+      "status": "pendente"
+    },
+    {
+      "id": "COM-0004",
+      "incidentId": "INC-003",
+      "amount": 60,
+      "status": "pendente"
+    },
+    {
+      "id": "COM-0005",
+      "incidentId": "INC-003",
+      "amount": 60,
+      "status": "pendente"
+    },
+    {
+      "id": "COM-0006",
+      "incidentId": "INC-003",
+      "amount": 60,
+      "status": "pendente"
+    },
+    {
+      "id": "COM-0007",
+      "incidentId": "INC-003",
+      "amount": 60,
+      "status": "pendente"
+    },
+    {
+      "id": "COM-0008",
+      "incidentId": "INC-003",
+      "amount": 60,
+      "status": "pendente"
+    },
+    {
+      "id": "COM-0009",
+      "incidentId": "INC-003",
+      "amount": 60,
+      "status": "pendente"
+    },
+    {
+      "id": "COM-0010",
+      "incidentId": "INC-003",
+      "amount": 60,
+      "status": "pendente"
+    },
+    {
+      "id": "COM-0011",
+      "incidentId": "INC-003",
+      "amount": 60,
+      "status": "pendente"
+    },
+    {
+      "id": "COM-0012",
+      "incidentId": "INC-003",
+      "amount": 60,
+      "status": "pendente"
+    },
+    {
+      "id": "COM-0013",
+      "incidentId": "INC-003",
+      "amount": 60,
+      "status": "pendente"
+    },
+    {
+      "id": "COM-0014",
+      "incidentId": "INC-003",
+      "amount": 60,
+      "status": "pendente"
+    },
+    {
+      "id": "COM-0015",
+      "incidentId": "INC-003",
+      "amount": 60,
+      "status": "pendente"
+    },
+    {
+      "id": "COM-0016",
+      "incidentId": "INC-003",
+      "amount": 60,
+      "status": "pendente"
+    },
+    {
+      "id": "COM-0017",
+      "incidentId": "INC-003",
+      "amount": 60,
+      "status": "pendente"
+    },
+    {
+      "id": "COM-0018",
+      "incidentId": "INC-003",
+      "amount": 60,
+      "status": "pendente"
+    },
+    {
+      "id": "COM-0019",
+      "incidentId": "INC-003",
+      "amount": 60,
+      "status": "pendente"
+    },
+    {
+      "id": "COM-0020",
+      "incidentId": "INC-003",
+      "amount": 60,
+      "status": "pendente"
+    },
+    {
+      "id": "COM-0021",
+      "incidentId": "INC-003",
+      "amount": 60,
+      "status": "pendente"
+    },
+    {
+      "id": "COM-0022",
+      "incidentId": "INC-003",
+      "amount": 60,
+      "status": "pendente"
+    },
+    {
+      "id": "COM-0023",
+      "incidentId": "INC-003",
+      "amount": 60,
+      "status": "pendente"
+    },
+    {
+      "id": "COM-0024",
+      "incidentId": "INC-003",
+      "amount": 60,
+      "status": "pendente"
+    },
+    {
+      "id": "COM-0025",
+      "incidentId": "INC-003",
+      "amount": 60,
+      "status": "pendente"
+    },
+    {
+      "id": "COM-0026",
+      "incidentId": "INC-003",
+      "amount": 60,
+      "status": "pendente"
+    },
+    {
+      "id": "COM-0027",
+      "incidentId": "INC-003",
+      "amount": 60,
+      "status": "pendente"
+    },
+    {
+      "id": "COM-0028",
+      "incidentId": "INC-003",
+      "amount": 60,
+      "status": "pendente"
+    },
+    {
+      "id": "COM-0029",
+      "incidentId": "INC-003",
+      "amount": 60,
+      "status": "pendente"
+    },
+    {
+      "id": "COM-0030",
+      "incidentId": "INC-003",
+      "amount": 60,
+      "status": "pendente"
+    }
+  ]
+}
