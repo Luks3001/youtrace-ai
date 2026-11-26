@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { metrics, scoreIncident, suggestedPriority, incidentImpact } from '../js/model.js';
+import { demoDateLabel, withCurrentDemoDate } from '../js/demo-date.js';
 
 const data = JSON.parse(await readFile(new URL('../data/incidents.json', import.meta.url)));
 assert.deepEqual(metrics(data), { tickets: 52, incidents: 3, transactions: 50, exposure: 12500, commissions: 1800 });
@@ -41,6 +42,8 @@ const click = (id, dataset = {}) => handlers.click({ target: { closest: () => ({
 const navigate = page => { location.hash = `#${page}`; handlers.hashchange(); };
 await import('../js/main.js');
 assert.match(element('main').innerHTML, /Visão geral/);
+assert(element('main').innerHTML.includes(demoDateLabel(withCurrentDemoDate(data).snapshot)));
+assert.doesNotMatch(element('main').innerHTML, /18 fev\. 2027/);
 assert.match(element('main').innerHTML, /12\.500/);
 assert.match(element('main').innerHTML, /1\.800/);
 navigate('tickets');
@@ -70,6 +73,10 @@ click('', { action: 'change', id: 'INC-002' });
 assert.match(element('#dialog-content').innerHTML, /badge medium/);
 click('', { action: 'investigate', id: 'INC-002' });
 assert.match(element('#dialog-content').innerHTML, /Encaminhado para investigação/);
+assert.match(element('#dialog-content').innerHTML, /class="action-complete"/);
+assert.match(element('#dialog-content').innerHTML, /Encaminhamento concluído nesta demonstração/);
+assert.doesNotMatch(element('#dialog-content').innerHTML, /data-action="investigate"/);
+click('', { action: 'investigate', id: 'INC-002' });
 const saved = JSON.parse(storage.get('youtrace-demo-v1'));
 assert.equal(saved.decisions['INC-002'].priority, 'medium');
 assert.equal(saved.decisions['INC-002'].investigating, true);

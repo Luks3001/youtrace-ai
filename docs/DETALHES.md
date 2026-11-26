@@ -50,7 +50,7 @@ As pastas `dist/`, `tmp/`, `output/` e `.vercel/` ficam fora do Git. O material 
 
 Cada chamado possui um `incidentId` predefinido, assim como cada transação e comissão. A análise usa essas associações, sem inferência de linguagem natural e sem executar um modelo de IA. O intervalo de processamento serve apenas para demonstrar o estado de carregamento. Repetir a análise produz os mesmos grupos e scores e preserva as decisões humanas.
 
-Os indicadores são calculados do JSON. Transações afetadas usam IDs únicos. O conjunto inclui apenas transações interrompidas com identificadores distintos. Usuários afetados são contagens sintéticas explícitas por cenário; não devem ser confundidos com o número de relatos nem interpretados como pessoas únicas entre incidentes. Os gráficos de chamados usam intervalos de 30 minutos do recorte fictício de 18/02/2027, das 08h às 11h, no horário de Brasília. A distribuição de incidentes representa a prioridade sugerida; ajustes humanos alteram os selos, sem reordenar a investigação sugerida.
+Os indicadores são calculados do JSON. Transações afetadas usam IDs únicos. O conjunto inclui apenas transações interrompidas com identificadores distintos. Usuários afetados são contagens sintéticas explícitas por cenário; não devem ser confundidos com o número de relatos nem interpretados como pessoas únicas entre incidentes. Os gráficos de chamados usam intervalos de 30 minutos do recorte fictício das 08h às 11h, aplicado ao dia atual de São Paulo ao carregar a demonstração. A distribuição de incidentes representa a prioridade sugerida; ajustes humanos alteram os selos, sem reordenar a investigação sugerida.
 
 ## Priorização demonstrativa v2.0
 
@@ -81,7 +81,7 @@ Faixa inicial: crítica ≥ 80, alta ≥ 50, média abaixo de 50. Chamados não 
 
 Um fluxo essencial observado como indisponível e interrompido exige prioridade crítica, independentemente de valor ou volume de chamados. Isso impede que uma falha relevante seja diluída na média. A identificação do estado técnico ainda depende de uma observação correta; não há detecção automática de indisponibilidade.
 
-O tempo é calculado entre `signals.startedAt` e o recorte fixo `snapshot`, sem relógio real, para garantir reprodução. Referências demonstrativas: fluxo interrompido 30 min, atrasado 60 min, consulta 240 min. Atrasos ou interrupções atingindo a referência recebem prioridade mínima alta. Falha de consulta não vira crítica apenas por envelhecer. Não são SLAs da YouShop.
+O tempo é calculado entre `signals.startedAt` e o recorte `snapshot`, sem avançar o relógio dos incidentes. Ao carregar, `js/demo-date.js` aplica a data atual de São Paulo a todos os timestamps sintéticos, preservando os horários, intervalos e resultados. O JSON mantém a data-base para os testes reproduzíveis. Referências demonstrativas: fluxo interrompido 30 min, atrasado 60 min, consulta 240 min. Atrasos ou interrupções atingindo a referência recebem prioridade mínima alta. Falha de consulta não vira crítica apenas por envelhecer. Não são SLAs da YouShop.
 
 Estados técnicos, efeito operacional, financeiro ou população ausentes/inconsistentes geram um **intervalo parcial**: mínimo observado até o máximo das dimensões desconhecidas. A prioridade é provisória, no mínimo alta, para validar as lacunas. Desconhecido não significa zero. Datas inválidas ou futuras deixam a urgência a validar. O índice é limitado a 100.
 
@@ -106,6 +106,7 @@ Se o navegador bloquear o armazenamento, as ações permanecem apenas em memóri
 Com Node.js 22 ou superior:
 
 ```powershell
+node tests/demo-date.mjs
 node tests/score.mjs
 node tests/verify.mjs
 node --check js/main.js
